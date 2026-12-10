@@ -7,6 +7,7 @@ global with sharing class VehicleRestAPI {
 
         String brand = RestContext.request.params.get('brand');
         String status = RestContext.request.params.get('status');
+        String minPrice = RestContext.request.params.get('minPrice');
 
         String query = 'SELECT Id, Vehicle_Name__c, Brand__c, ' +
                        'Model__c, Purchase_Price__c, Status__c ' +
@@ -23,6 +24,10 @@ global with sharing class VehicleRestAPI {
         if (String.isNotBlank(status)) {
             conditions.add('Status__c = :status');
             bindVariables.put('status', status);
+        }
+        if (String.isNotBlank(minPrice)) {
+            conditions.add('Purchase_Price__c >= :minPrice');
+            bindVariables.put('minPrice', Decimal.valueOf(minPrice));
         }
 
         if (!conditions.isEmpty()) {

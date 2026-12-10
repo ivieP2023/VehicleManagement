@@ -239,4 +239,128 @@ private class VehicleRestAPITest {
 
         System.assertEquals(0, recordCount);
     }
+    private static void createPriceTestData() {
+
+    Account acc = new Account(
+        Name = 'Price Filter Test Account'
+    );
+    insert acc;
+
+    List<Vehicle__c> vehicles = new List<Vehicle__c>();
+
+    List<String> brands = new List<String>{
+        'BMW', 'BMW', 'BMW', 'Lexus'
+    };
+
+    List<String> statuses = new List<String>{
+        'Available', 'Available', 'Reserved', 'Available'
+    };
+
+    List<Decimal> prices = new List<Decimal>{
+        60000, 70000, 85000, 90000
+    };
+
+    for (Integer i = 0; i < prices.size(); i++) {
+
+        vehicles.add(new Vehicle__c(
+            Vehicle_Name__c = 'Price Test Vehicle ' + i,
+            Vehicle_Type__c = 'SUV',
+            Brand__c = brands[i],
+            Model__c = 'Test Model',
+            VIN__c = '5UXCR6C01T900569' + i,
+            Purchase_Price__c = prices[i],
+            Purchase_Date__c = Date.today(),
+            Status__c = statuses[i],
+            Account__c = acc.Id,
+            Color__c = 'Black',
+            License_Plate__c = 'PRICE' + i,
+            Mileage__c = 100,
+            Year__c = '2026'
+        ));
+    }
+
+    insert vehicles;
+}
+    @isTest
+    static void testMinimumPriceFilter() {
+
+        createPriceTestData();
+
+        RestRequest req = new RestRequest();
+        req.requestURI = '/services/apexrest/vehicles/';
+        req.httpMethod = 'GET';
+
+        req.addParameter('minPrice', '70000');
+
+        RestContext.request = req;
+        RestContext.response = new RestResponse();
+
+        Test.startTest();
+
+        List<Vehicle__c> results =
+            VehicleRestAPI.getVehicles();
+
+        Test.stopTest();
+
+        System.assertEquals(3, results.size());
+
+        for (Vehicle__c vehicle : results) {
+            System.assert(
+                vehicle.Purchase_Price__c >= 70000
+            );
+        }
+    }
+
+    @isTest
+    static void testCombinedFilters() {
+
+        createPriceTestData();
+
+        RestRequest req = new RestRequest();
+        req.requestURI = '/services/apexrest/vehicles/';
+        req.httpMethod = 'GET';
+
+        req.addParameter('brand', 'BMW');
+        req.addParameter('status', 'Available');
+        req.addParameter('minPrice', '70000');
+
+        RestContext.request = req;
+        RestContext.response = new RestResponse();
+
+        Test.startTest();
+
+        List<Vehicle__c> results =
+            VehicleRestAPI.getVehicles();
+
+        Test.stopTest();
+
+        System.assertEquals(1, results.size());
+        System.assertEquals('BMW', results[0].Brand__c);
+        System.assertEquals('Available', results[0].Status__c);
+        System.assertEquals(70000, results[0].Purchase_Price__c);
+    }
+
+    @isTest
+    static void testNoMatchingVehicles() {
+
+        createPriceTestData();
+
+        RestRequest req = new RestRequest();
+        req.requestURI = '/services/apexrest/vehicles/';
+        req.httpMethod = 'GET';
+
+        req.addParameter('minPrice', '10000000');
+
+        RestContext.request = req;
+        RestContext.response = new RestResponse();
+
+        Test.startTest();
+
+        List<Vehicle__c> results =
+            VehicleRestAPI.getVehicles();
+
+        Test.stopTest();
+
+        System.assertEquals(0, results.size());
+    }
 }
