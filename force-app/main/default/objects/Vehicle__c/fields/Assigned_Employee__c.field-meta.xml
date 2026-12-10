@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assigned_Employee__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Links the vehicle to the employee currently assigned to use or manage it.</description>
+    <inlineHelpText>Search for and select the employee assigned to this vehicle. Leave blank if the vehicle is unassigned.</inlineHelpText>
+    <label>Assigned Employee</label>
+    <referenceTo>Employee__c</referenceTo>
+    <relationshipLabel>Vehicles</relationshipLabel>
+    <relationshipName>Vehicles</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

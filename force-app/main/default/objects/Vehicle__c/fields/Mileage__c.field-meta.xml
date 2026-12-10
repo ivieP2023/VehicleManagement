@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mileage__c</fullName>
+    <description>Stores the current odometer reading of the vehicle in miles.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the vehicle&apos;s current mileage in miles, using whole numbers only.</inlineHelpText>
+    <label>Mileage</label>
+    <precision>10</precision>
+    <required>true</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

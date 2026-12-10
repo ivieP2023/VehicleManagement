@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minimum_Purchase_Price_50k</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Purchase_Price__c)),
+  Purchase_Price__c &lt; 50000
+)</errorConditionFormula>
+    <errorDisplayField>Purchase_Price__c</errorDisplayField>
+    <errorMessage>Less than 50k is not allowed to enter</errorMessage>
+</ValidationRule>
