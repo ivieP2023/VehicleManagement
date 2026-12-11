@@ -126,4 +126,95 @@ private class VehicleTriggerHandlerTest {
             );
         }
     }
+    @isTest
+static void testUpdateYear() {
+
+    Account acc = [SELECT Id FROM Account LIMIT 1];
+
+    Vehicle__c vehicle = createVehicle(
+        'TESTVIN1234567803', 'TRG003', acc.Id
+    );
+
+    insert vehicle;
+
+    vehicle.Year__c = '2025';
+
+    Test.startTest();
+    update vehicle;
+    Test.stopTest();
+
+    Vehicle__c result = [
+        SELECT Description__c
+        FROM Vehicle__c
+        WHERE Id = :vehicle.Id
+    ];
+
+    System.assertEquals(
+        '2025 BMW X5',
+        result.Description__c
+    );
+}
+
+@isTest
+static void testUpdateBrand() {
+
+    Account acc = [SELECT Id FROM Account LIMIT 1];
+
+    Vehicle__c vehicle = createVehicle(
+        'TESTVIN1234567804', 'TRG004', acc.Id
+    );
+
+    insert vehicle;
+
+    vehicle.Brand__c = 'Porsche';
+
+    Test.startTest();
+    update vehicle;
+    Test.stopTest();
+
+    Vehicle__c result = [
+        SELECT Description__c
+        FROM Vehicle__c
+        WHERE Id = :vehicle.Id
+    ];
+
+    System.assertEquals(
+        '2026 Porsche X5',
+        result.Description__c
+    );
+}
+
+@isTest
+static void testUpdateMileageOnly() {
+
+    Account acc = [SELECT Id FROM Account LIMIT 1];
+
+    Vehicle__c vehicle = createVehicle(
+        'TESTVIN1234567805', 'TRG005', acc.Id
+    );
+
+    insert vehicle;
+
+    vehicle.Description__c = 'Custom Description';
+    update vehicle;
+
+    vehicle.Mileage__c = 500;
+
+    Test.startTest();
+    update vehicle;
+    Test.stopTest();
+
+    Vehicle__c result = [
+        SELECT Description__c, Mileage__c
+        FROM Vehicle__c
+        WHERE Id = :vehicle.Id
+    ];
+
+    System.assertEquals(
+        'Custom Description',
+        result.Description__c
+    );
+
+    System.assertEquals(500, result.Mileage__c);
+}
 }
