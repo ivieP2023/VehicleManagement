@@ -21,6 +21,9 @@
     &quot;Honda&quot;,
     IMAGE(&quot;/resource/Honda&quot;, &quot;Honda&quot;, 40, 40),
 
+    &quot;Porsche&quot;,
+    IMAGE(&quot;/resource/Porsche&quot;, &quot;Porsche&quot;, 40, 40),
+
     &quot;&quot;
 )</formula>
     <inlineHelpText>The brand logo is automatically displayed based on the selected vehicle brand.</inlineHelpText>
