@@ -30,3 +30,11 @@ jobs:
           trap 'rm -f "$AUTH_FILE"' EXIT
           printf '%s' "$SFDX_AUTH_URL" > "$AUTH_FILE"
           sf org login sfdx-url --sfdx-url-file "$AUTH_FILE" --alias VehicleDev
+      - name: Validate Salesforce deployment
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org VehicleDev \
+            --dry-run \
+            --test-level RunLocalTests \
+            --wait 30
