@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign the formatted phone number to the Account Phone field.</description>
+        <name>Format_Phone_Number</name>
+        <label>Format Phone Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Phone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FormattedPhone</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+    </assignments>
+    <description>Automatically formats 10-digit Account phone numbers into the XXX-XXX-XXXX format before saving a new or updated record.</description>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <formulas>
+        <description>Format phone numbers with hyphens.</description>
+        <name>FormattedPhone</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Phone}, 3) &amp; &quot;-&quot; &amp;
+MID({!$Record.Phone}, 4, 3) &amp; &quot;-&quot; &amp;
+RIGHT({!$Record.Phone}, 4)</expression>
+    </formulas>
+    <interviewLabel>Auto Format Account Phone Number {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Auto Format Account Phone Number</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Format_Phone_Number</targetReference>
+        </connector>
+        <filterFormula>REGEX({!$Record.Phone}, &quot;^[0-9]{10}$&quot;)</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

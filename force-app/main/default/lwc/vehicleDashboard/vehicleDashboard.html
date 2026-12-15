@@ -1,0 +1,314 @@
+<template>
+  <div class="dashboard" style={dashboardStyle}>
+    <!-- Luxury Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="car-logo">
+        <div class="mercedes-logo">
+          <span class="star-arm arm-top"></span>
+          <span class="star-arm arm-left"></span>
+          <span class="star-arm arm-right"></span>
+        </div>
+      </div>
+
+      <div class="header-content">
+        <h1>VEHICLE MANAGEMENT DASHBOARD</h1>
+        <p>PREMIUM FLEET MANAGEMENT | ASSET INTELLIGENCE</p>
+      </div>
+    </header>
+
+    <!-- Fleet Filters -->
+    <section class="filter-section">
+      <div class="filter-header">
+        <h2>Fleet Filters</h2>
+
+        <div class="filter-actions">
+          <!-- Appearance Button -->
+          <button
+            type="button"
+            class="appearance-button"
+            onclick={handleToggleAppearance}
+            aria-expanded={showAppearance}
+          >
+            <lightning-icon icon-name="utility:settings" size="x-small">
+            </lightning-icon>
+            Appearance
+          </button>
+
+          <!-- Reset Filters Button -->
+          <button
+            type="button"
+            class="reset-button"
+            onclick={handleResetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Appearance Settings -->
+      <template lwc:if={showAppearance}>
+        <div class="appearance-panel">
+          <h3>Dashboard Appearance</h3>
+
+          <span class="filter-label"> Filter Label Color </span>
+
+          <lightning-combobox
+            label="Filter Label Color"
+            variant="label-hidden"
+            value={labelColor}
+            options={colorOptions}
+            onchange={handleColorChange}
+          >
+          </lightning-combobox>
+
+          <button
+            type="button"
+            class="reset-button"
+            onclick={handleResetAppearance}
+          >
+            Reset Default Color
+          </button>
+        </div>
+      </template>
+
+      <!-- Fleet Filter Fields -->
+      <div class="filter-grid">
+        <!-- Brand Filter -->
+        <div class="filter-field">
+          <span class="filter-label">Vehicle Brand</span>
+
+          <lightning-combobox
+            label="Vehicle Brand"
+            variant="label-hidden"
+            value={selectedBrand}
+            options={brandOptions}
+            onchange={handleBrandChange}
+          >
+          </lightning-combobox>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="filter-field">
+          <span class="filter-label">Vehicle Status</span>
+
+          <lightning-combobox
+            label="Vehicle Status"
+            variant="label-hidden"
+            value={selectedStatus}
+            options={statusOptions}
+            onchange={handleStatusChange}
+          >
+          </lightning-combobox>
+        </div>
+
+        <!-- Year Filter -->
+        <div class="filter-field">
+          <span class="filter-label">Vehicle Year</span>
+
+          <lightning-combobox
+            label="Vehicle Year"
+            variant="label-hidden"
+            value={selectedYear}
+            options={yearOptions}
+            onchange={handleYearChange}
+          >
+          </lightning-combobox>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="filter-field">
+          <span class="filter-label">Search Vehicle</span>
+
+          <lightning-input
+            type="search"
+            label="Search Vehicle"
+            variant="label-hidden"
+            placeholder="Vehicle name or number..."
+            value={searchTerm}
+            onchange={handleSearchChange}
+          >
+          </lightning-input>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five KPI Summary Cards -->
+    <div class="summary-grid">
+      <!-- Total Vehicles -->
+      <div class="summary-card total">
+        <div class="summary-heading">
+          <lightning-icon icon-name="utility:apps" size="small">
+          </lightning-icon>
+
+          <p class="summary-label">Total Vehicles</p>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="summary-value">{totalVehicles}</p>
+      </div>
+
+      <!-- Available Vehicles -->
+      <div class="summary-card available">
+        <div class="summary-heading">
+          <lightning-icon icon-name="utility:check" size="small">
+          </lightning-icon>
+
+          <p class="summary-label">Available</p>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="summary-value">{availableVehicles}</p>
+      </div>
+
+      <!-- Reserved Vehicles -->
+      <div class="summary-card reserved">
+        <div class="summary-heading">
+          <lightning-icon icon-name="utility:event" size="small">
+          </lightning-icon>
+
+          <p class="summary-label">Reserved</p>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="summary-value">{reservedVehicles}</p>
+      </div>
+
+      <!-- Vehicles Under Maintenance -->
+      <div class="summary-card maintenance">
+        <div class="summary-heading">
+          <lightning-icon icon-name="utility:settings" size="small">
+          </lightning-icon>
+
+          <p class="summary-label">Under Maintenance</p>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="summary-value">{maintenanceVehicles}</p>
+      </div>
+
+      <!-- Sold Vehicles -->
+      <div class="summary-card sold">
+        <div class="summary-heading">
+          <lightning-icon icon-name="utility:success" size="small">
+          </lightning-icon>
+
+          <p class="summary-label">Sold</p>
+        </div>
+
+        <div class="card-divider"></div>
+        <p class="summary-value">{soldVehicles}</p>
+      </div>
+    </div>
+
+    <!-- Fleet Performance Analytics -->
+    <section class="analytics-section">
+      <h2 class="analytics-title">Fleet Performance Analytics</h2>
+
+      <div class="chart-grid">
+        <!-- Chart 1: Vehicle Status Distribution -->
+        <div class="chart-card">
+          <h3>Vehicle Status Distribution</h3>
+
+          <div class="chart-container">
+            <canvas class="status-chart" lwc:dom="manual"> </canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Vehicles by Brand -->
+        <div class="chart-card">
+          <h3>Vehicles by Brand</h3>
+
+          <div class="chart-container">
+            <canvas class="brand-chart" lwc:dom="manual"> </canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicle Inventory Section -->
+    <section class="inventory-section">
+      <h2 class="inventory-title">Vehicle Inventory</h2>
+
+      <!-- Display Vehicle Records -->
+      <template lwc:if={vehicles.data}>
+        <div class="table-container">
+          <table class="vehicle-table">
+            <thead>
+              <tr>
+                <th>Vehicle Number</th>
+                <th>Vehicle Name</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Mileage</th>
+                <th>Purchase Price</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <template for:each={filteredVehicles} for:item="vehicle">
+                <tr key={vehicle.Id}>
+                  <!-- Clickable Vehicle Number -->
+                  <td>
+                    <a
+                      href="#"
+                      class="vehicle-link"
+                      data-id={vehicle.Id}
+                      onclick={handleVehicleClick}
+                    >
+                      {vehicle.Name}
+                    </a>
+                  </td>
+
+                  <td>{vehicle.Vehicle_Name__c}</td>
+
+                  <td>{vehicle.Brand__c}</td>
+
+                  <td>{vehicle.Model__c}</td>
+
+                  <td>{vehicle.Year__c}</td>
+
+                  <td>{vehicle.Status__c}</td>
+
+                  <td>
+                    <lightning-formatted-number value={vehicle.Mileage__c}>
+                    </lightning-formatted-number>
+                  </td>
+
+                  <td class="price">
+                    <lightning-formatted-number
+                      value={vehicle.Purchase_Price__c}
+                      format-style="currency"
+                      currency-code="USD"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- No Matching Vehicles -->
+        <template lwc:if={noMatchingVehicles}>
+          <div class="empty-state">No vehicles match the selected filters.</div>
+        </template>
+      </template>
+
+      <!-- Error Message -->
+      <template lwc:elseif={vehicles.error}>
+        <p class="slds-text-color_error">Error loading vehicle records.</p>
+      </template>
+
+      <!-- Loading Spinner -->
+      <template lwc:else>
+        <lightning-spinner
+          alternative-text="Loading vehicles"
+          variant="inverse"
+        >
+        </lightning-spinner>
+      </template>
+    </section>
+  </div>
+</template>

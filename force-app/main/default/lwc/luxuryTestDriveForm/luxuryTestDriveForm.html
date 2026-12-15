@@ -1,0 +1,215 @@
+<template>
+  <div class="modal-backdrop"></div>
+
+  <section
+    class="test-drive-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={modalTitleId}
+  >
+    <div class="modal-container">
+      <!-- Close Button -->
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close test drive form"
+        onclick={handleClose}
+        disabled={isSubmitting}
+      >
+        ×
+      </button>
+
+      <!-- Success Message -->
+      <template lwc:if={isSuccess}>
+        <div class="success-container" role="status">
+          <div class="success-icon">✓</div>
+
+          <p class="eyebrow">REQUEST RECEIVED</p>
+
+          <h1 id="success-title">Thank You</h1>
+          <p>Your test drive request has been successfully submitted.</p>
+
+          <p>
+            Our concierge team will contact you to confirm your appointment.
+          </p>
+
+          <button type="button" class="submit-button" onclick={handleClose}>
+            Return to Vehicle
+          </button>
+        </div>
+      </template>
+
+      <!-- Test Drive Form -->
+      <template lwc:else>
+        <!-- Form Header -->
+        <div class="modal-header">
+          <p class="eyebrow">AN EXCLUSIVE EXPERIENCE</p>
+
+          <h1 id="modal-title">Schedule a Test Drive</h1>
+
+          <p class="modal-description">
+            Experience exceptional performance firsthand.
+          </p>
+        </div>
+
+        <!-- Selected Vehicle -->
+        <div class="selected-vehicle">
+          <template lwc:if={vehicleImage}>
+            <img
+              src={vehicleImage}
+              alt={vehicleName}
+              class="selected-vehicle-image"
+            />
+          </template>
+
+          <div class="selected-vehicle-information">
+            <p class="eyebrow">YOUR SELECTED VEHICLE</p>
+
+            <h2>{vehicleName}</h2>
+
+            <span class="vehicle-availability"> AVAILABLE </span>
+          </div>
+        </div>
+
+        <!-- Customer Form -->
+        <form onsubmit={handleSubmit}>
+          <h2 class="section-title">Personal Information</h2>
+
+          <div class="form-grid">
+            <!-- First Name -->
+            <div class="form-field">
+              <label for="first-name">First Name *</label>
+
+              <input
+                id="first-name"
+                type="text"
+                name="firstName"
+                value={firstName}
+                onchange={handleInputChange}
+                placeholder="First name"
+                maxlength="50"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-field">
+              <label for="last-name">Last Name *</label>
+
+              <input
+                id="last-name"
+                type="text"
+                name="lastName"
+                value={lastName}
+                onchange={handleInputChange}
+                placeholder="Last name"
+                maxlength="50"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="form-field">
+              <label for="email">Email Address *</label>
+
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={email}
+                onchange={handleInputChange}
+                placeholder="Email address"
+                maxlength="80"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="form-field">
+              <label for="phone">Phone Number *</label>
+
+              <input
+                id="phone"
+                type="tel"
+                name="phone"
+                value={phone}
+                onchange={handleInputChange}
+                placeholder="Phone number"
+                maxlength="40"
+                autocomplete="tel"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Appointment Preferences -->
+          <h2 class="section-title">Appointment Preferences</h2>
+
+          <div class="form-grid">
+            <!-- Preferred Date -->
+            <div class="form-field">
+              <label for="preferred-date"> Preferred Date * </label>
+
+              <input
+                id="preferred-date"
+                type="date"
+                name="preferredDate"
+                value={preferredDate}
+                min={minDate}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <!-- Preferred Time -->
+            <div class="form-field">
+              <label for="preferred-time"> Preferred Time * </label>
+
+              <input
+                id="preferred-time"
+                type="time"
+                name="preferredTime"
+                value={preferredTime}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <!-- Customer Comments -->
+            <div class="form-field full-width">
+              <label for="comments"> Additional Comments </label>
+
+              <textarea
+                id="comments"
+                name="comments"
+                value={comments}
+                onchange={handleInputChange}
+                placeholder="Any special requests or preferences..."
+                maxlength="2000"
+                rows="4"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <template lwc:if={errorMessage}>
+            <div class="error-message" role="alert">{errorMessage}</div>
+          </template>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-button" disabled={isSubmitting}>
+            {submitButtonLabel}
+          </button>
+
+          <p class="confirmation-note">
+            Our concierge team will contact you to confirm your appointment.
+            Submitting this request does not guarantee an appointment.
+          </p>
+        </form>
+      </template>
+    </div>
+  </section>
+</template>

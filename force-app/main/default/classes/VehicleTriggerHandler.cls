@@ -21,4 +21,22 @@ public class VehicleTriggerHandler {
             }
         }
     }
+    public static void validateMileage(
+    List<Vehicle__c> newVehicles,
+    Map<Id, Vehicle__c> oldMap
+) {
+    for (Vehicle__c v : newVehicles) {
+
+        Vehicle__c oldVehicle = oldMap.get(v.Id);
+
+        if (v.Mileage__c != null &&
+            oldVehicle.Mileage__c != null &&
+            v.Mileage__c < oldVehicle.Mileage__c) {
+
+            v.Mileage__c.addError(
+                'Mileage cannot be less than the previous mileage.'
+            );
+        }
+    }
+}
 }

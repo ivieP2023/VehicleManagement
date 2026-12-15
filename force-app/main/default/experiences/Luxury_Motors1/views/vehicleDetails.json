@@ -1,0 +1,46 @@
+{
+  "appPageId" : "29fc6237-4e28-45d8-8003-7826b129ec5a",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9a5d91ec-5cf7-4beb-80b8-76a5c5818d8a",
+  "label" : "Vehicle Details",
+  "regions" : [ {
+    "id" : "c5e16f52-ae74-498e-a701-a44816a6539b",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:luxuryVehicleDetail",
+      "id" : "58775671-e7a6-4741-824f-e6cacc345962",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b2fb9ab5-4f7f-4350-a597-5a0578f73606",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "982d6b48-8534-4196-acaf-888eaeee1e78",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Vehicle Details"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4ceca258-d2be-4cac-893c-3a08ca3b797a",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "97b1ee86-9fc9-4685-b2c2-dc3ab79b5630",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-vehicle-details"
+}

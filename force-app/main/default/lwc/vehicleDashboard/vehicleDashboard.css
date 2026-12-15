@@ -1,0 +1,683 @@
+:host {
+  display: block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f1f5f9;
+}
+
+/* Main Dashboard */
+
+.dashboard {
+  background: #080a0e;
+  padding: 24px;
+  border-radius: 16px;
+  min-height: 100vh;
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
+  align-items: center;
+  background: linear-gradient(135deg, #14171c, #20252d);
+  border: 1px solid #363d48;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+/* Mercedes Metallic Logo */
+
+.car-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mercedes-logo {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: 4px solid #cbd5e1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #303640, #08090b);
+  box-shadow:
+    0 0 15px rgba(192, 192, 192, 0.3),
+    inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.star-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 32px;
+  background: linear-gradient(90deg, #64748b, #ffffff, #a1a1aa);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  transform-origin: 50% 100%;
+}
+
+.arm-top {
+  transform: translate(-50%, -100%) rotate(0deg);
+}
+
+.arm-left {
+  transform: translate(-50%, -100%) rotate(240deg);
+}
+
+.arm-right {
+  transform: translate(-50%, -100%) rotate(120deg);
+}
+
+/* Colorful Dashboard Title */
+
+.header-content {
+  text-align: center;
+  min-width: 0;
+}
+
+.dashboard-header .header-content h1 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0;
+
+  background: linear-gradient(
+    90deg,
+    #60a5fa 0%,
+    #93c5fd 25%,
+    #ffffff 50%,
+    #d8b4fe 75%,
+    #c084fc 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.header-content p {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #a5afbf;
+  margin-top: 10px;
+}
+
+/* ========================================
+   FLEET FILTER PANEL
+   ======================================== */
+
+.filter-section {
+  display: block;
+  background: linear-gradient(145deg, #1c222b, #111318);
+  border: 1px solid #343b46;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+/* Filter Header */
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.filter-header h2 {
+  color: #e2e8f0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Filter Action Buttons */
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Four Filters in One Row */
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+/* Individual Filter Fields */
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Dynamic Customer Selected Label Color */
+
+.filter-label {
+  display: block;
+  color: var(--filter-label-color, #84cc16);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.25s ease;
+}
+
+/* Salesforce Filter Inputs */
+
+.filter-grid lightning-combobox,
+.filter-grid lightning-input,
+.appearance-panel lightning-combobox {
+  width: 100%;
+  min-width: 0;
+
+  --slds-c-input-color-background: #111827;
+  --slds-c-input-text-color: #ffffff;
+  --slds-c-input-color-border: #475569;
+  --slds-c-input-radius-border: 6px;
+  --slds-c-input-placeholder-text-color: #94a3b8;
+  --slds-g-color-neutral-base-30: #ffffff;
+  --slds-g-color-neutral-base-50: #cbd5e1;
+  --lwc-colorTextLabel: #ffffff;
+  --lwc-colorTextPlaceholder: #94a3b8;
+}
+
+/* Reset Filters Button */
+
+.reset-button {
+  background: #202c40;
+  color: #93c5fd;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+
+/* ========================================
+   DASHBOARD APPEARANCE SETTINGS
+   ======================================== */
+
+/* Appearance Button */
+
+.appearance-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background: #252039;
+  color: #c084fc;
+  border: 1px solid #654781;
+  border-radius: 6px;
+  padding: 8px 18px;
+
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.appearance-button:hover {
+  background: #6d28d9;
+  color: #ffffff;
+  border-color: #c084fc;
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.25);
+}
+
+/* Appearance Palette Icon */
+
+.appearance-button lightning-icon {
+  --slds-c-icon-color-foreground-default: #c084fc;
+  --sds-c-icon-color-foreground-default: #c084fc;
+}
+
+.appearance-button:hover lightning-icon {
+  --slds-c-icon-color-foreground-default: #ffffff;
+  --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* Appearance Settings Panel */
+
+.appearance-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  background: linear-gradient(145deg, #202533, #111827);
+  border: 1px solid #475569;
+  border-left: 3px solid var(--filter-label-color, #84cc16);
+  border-radius: 10px;
+
+  padding: 20px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Appearance Panel Title */
+
+.appearance-panel h3 {
+  color: #e2e8f0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Appearance Color Dropdown */
+
+.appearance-panel lightning-combobox {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Appearance Reset Button */
+
+.appearance-panel .reset-button {
+  background: #252039;
+  color: #c084fc;
+  border-color: #654781;
+}
+
+.appearance-panel .reset-button:hover {
+  background: #6d28d9;
+  color: #ffffff;
+  border-color: #c084fc;
+}
+
+/* Keyboard Focus */
+
+.appearance-button:focus-visible,
+.reset-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   KPI SUMMARY CARDS
+   ======================================== */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Compact KPI Cards */
+
+.summary-card {
+  --accent: #e2e8f0;
+
+  background: linear-gradient(145deg, #252b35, #171b22);
+  border: 1px solid #414955;
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 18px;
+
+  min-width: 0;
+  min-height: 110px;
+  height: auto;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* KPI Icons and Labels */
+
+.summary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.summary-heading lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--accent);
+  --sds-c-icon-color-foreground-default: var(--accent);
+  flex-shrink: 0;
+  transform: scale(0.8);
+}
+
+.summary-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.card-divider {
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.2;
+  margin: 8px 0;
+}
+
+.summary-value {
+  color: var(--accent);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin: 4px 0 0;
+}
+
+/* Total Vehicles - Silver */
+
+.total {
+  --accent: #e2e8f0;
+  background: linear-gradient(145deg, #29313d, #191e26);
+}
+
+/* Available - Emerald */
+
+.available {
+  --accent: #34d399;
+  background: linear-gradient(145deg, #143d32, #10231e);
+  border-color: #276c57;
+  border-top-color: var(--accent);
+}
+
+/* Reserved - Sapphire */
+
+.reserved {
+  --accent: #60a5fa;
+  background: linear-gradient(145deg, #203b60, #14243b);
+  border-color: #345b89;
+  border-top-color: var(--accent);
+}
+
+/* Maintenance - Gold */
+
+.maintenance {
+  --accent: #fbbf24;
+  background: linear-gradient(145deg, #42351d, #251f15);
+  border-color: #79602d;
+  border-top-color: var(--accent);
+}
+
+/* Sold - Purple */
+
+.sold {
+  --accent: #c084fc;
+  background: linear-gradient(145deg, #39284f, #241b33);
+  border-color: #654781;
+  border-top-color: var(--accent);
+}
+
+/* ========================================
+   FLEET PERFORMANCE ANALYTICS
+   ======================================== */
+
+.analytics-section {
+  margin: 24px 0;
+}
+
+.analytics-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* Chart Grid */
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Chart Cards */
+
+.chart-card {
+  background: linear-gradient(145deg, #1c2028, #111318);
+  border: 1px solid #303744;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.chart-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Chart Dimensions */
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+.status-chart {
+  display: block;
+}
+
+/* ========================================
+   VEHICLE INVENTORY SECTION
+   ======================================== */
+
+.inventory-section {
+  position: relative;
+  background: #151920;
+  border: 1px solid #343b46;
+  border-radius: 14px;
+  padding: 22px;
+  min-height: 100px;
+}
+
+.inventory-title {
+  color: #f1f5f9;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+/* Inventory Table */
+
+.table-container {
+  overflow-x: auto;
+}
+
+.vehicle-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.vehicle-table th {
+  background: #252c36;
+  color: #b8c4d4;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.vehicle-table td {
+  color: #e2e8f0;
+  padding: 14px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid #2c333d;
+}
+
+.vehicle-table tbody tr:hover {
+  background: #222a35;
+}
+
+/* Vehicle Record Links */
+
+.vehicle-table a {
+  color: #60a5fa;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vehicle-table a:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+/* Purchase Price */
+
+.price {
+  color: #93c5fd !important;
+  font-weight: 600;
+}
+
+/* No Matching Records */
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 32px;
+  font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .summary-card {
+    padding: 10px;
+  }
+
+  .summary-label {
+    font-size: 10px;
+  }
+
+  .dashboard-header {
+    grid-template-columns: 80px minmax(0, 1fr) 80px;
+  }
+
+  .dashboard-header .header-content h1 {
+    font-size: clamp(18px, 2.8vw, 32px);
+    white-space: normal;
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-header .header-content h1 {
+    font-size: clamp(16px, 3vw, 26px);
+    letter-spacing: 1px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-value {
+    font-size: 28px;
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-header {
+    flex-wrap: wrap;
+  }
+
+  .filter-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .appearance-panel lightning-combobox {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header .header-content h1 {
+    white-space: normal;
+  }
+
+  .filter-actions {
+    width: 100%;
+  }
+
+  .appearance-button,
+  .filter-actions .reset-button {
+    flex: 1;
+  }
+}
