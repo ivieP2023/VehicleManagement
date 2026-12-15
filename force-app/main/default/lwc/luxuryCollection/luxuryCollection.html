@@ -1,18 +1,21 @@
 <template>
   <div class="luxury-collection">
     <!-- Collection Header -->
-    <section class="collection-header">
-      <p class="eyebrow">EXCEPTIONAL AUTOMOBILES</p>
+    <section class="collection-hero" style={heroStyle}>
+      <div class="hero-content">
+        <div class="hero-eyebrow">LUXURY MOTORS</div>
 
-      <h1>The Private Collection</h1>
+        <h1 class="hero-title">The Private Collection</h1>
 
-      <p class="collection-description">
-        Discover a curated selection of extraordinary automobiles, where
-        performance meets timeless elegance.
-      </p>
+        <p class="hero-subtitle">
+          Discover a curated selection of exceptional automobiles.
+        </p>
 
-      <div class="gold-divider"></div>
+        <div class="hero-divider"></div>
+      </div>
     </section>
+
+    <!-- Loading -->
 
     <!-- Loading -->
     <template lwc:if={isLoading}>

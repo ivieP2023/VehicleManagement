@@ -1,3 +1,4 @@
+import LuxuryCollectionBackground from "@salesforce/resourceUrl/LuxuryCollectionBackground";
 import { LightningElement, wire } from "lwc";
 import getVehicles from "@salesforce/apex/LuxuryCollectionController.getVehicles";
 import VehicleBrandLogos from "@salesforce/resourceUrl/VehicleBrandLogos";
@@ -93,7 +94,12 @@ export default class LuxuryCollection extends NavigationMixin(
       selected: status === this.selectedStatus
     }));
   }
-
+  get heroStyle() {
+    return `background-image: linear-gradient(
+        rgba(0, 0, 0, 0.25),
+        rgba(0, 0, 0, 0.45)
+    ), url("${LuxuryCollectionBackground}");`;
+  }
   // Dynamic Model Year Options
   get yearOptions() {
     const years = [

@@ -626,3 +626,103 @@
     transform: none;
   }
 }
+/* Futuristic Collection Banner */
+
+.collection-hero {
+  position: relative;
+  min-height: 280px;
+  padding: 40px 24px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid #8b7048;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.hero-eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  color: #e6bc78;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  color: #f5d49b;
+  margin: 0 0 16px;
+  text-shadow: 0 0 24px rgba(218, 165, 80, 0.3);
+}
+
+.hero-subtitle {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #e5e0d8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hero-divider {
+  width: 100px;
+  height: 2px;
+  margin: 25px auto 0;
+  background: #e6bc78;
+  box-shadow: 0 0 15px #e6bc78;
+}
+
+@media (max-width: 600px) {
+  .collection-hero {
+    min-height: 240px;
+    padding: 30px 16px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+  }
+}
+/* Refined Collection Header */
+
+.collection-hero {
+  min-height: 260px;
+  padding: 30px 24px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.collection-hero .hero-title {
+  font-size: clamp(28px, 3.5vw, 46px);
+  color: #e6bc78;
+  font-style: italic;
+  letter-spacing: 1.5px;
+}
+
+.collection-content {
+  padding-top: 30px;
+}
+
+.collection-toolbar {
+  margin-top: 0;
+}

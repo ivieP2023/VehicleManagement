@@ -1,0 +1,199 @@
+<template>
+  <div class="concierge-page">
+    <!-- Luxury Header -->
+    <section class="concierge-hero">
+      <img src={logoUrl} alt="Luxury Motors" class="brand-logo" />
+
+      <p class="eyebrow">EXCEPTIONAL SERVICE</p>
+
+      <h1>Your Private Concierge</h1>
+
+      <p class="hero-description">
+        Exceptional service. Personalized attention. An experience beyond
+        expectations.
+      </p>
+
+      <div class="gold-divider"></div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="concierge-content">
+      <!-- Customer Inquiry Form -->
+      <div class="inquiry-panel">
+        <p class="eyebrow">CONNECT WITH US</p>
+
+        <h2>Contact Our Concierge</h2>
+
+        <p class="section-description">
+          Allow our dedicated team to assist you with your automotive journey.
+        </p>
+
+        <form onsubmit={handleSubmit}>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="firstName">First Name *</label>
+              <input
+                id="firstName"
+                name="firstName"
+                type="text"
+                placeholder="First name"
+                value={firstName}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="lastName">Last Name *</label>
+              <input
+                id="lastName"
+                name="lastName"
+                type="text"
+                placeholder="Last name"
+                value={lastName}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone Number *</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="Your phone number"
+                value={phone}
+                onchange={handleInputChange}
+                required
+              />
+            </div>
+
+            <div class="form-field full-width">
+              <label for="inquiryType">Inquiry Type *</label>
+
+              <select
+                id="inquiryType"
+                name="inquiryType"
+                onchange={handleInputChange}
+                required
+              >
+                <option value="">Select an inquiry type</option>
+                <option value="Vehicle Inquiry">Vehicle Inquiry</option>
+                <option value="Private Test Drive">Private Test Drive</option>
+                <option value="Appointment Assistance">
+                  Appointment Assistance
+                </option>
+                <option value="Vehicle Acquisition">Vehicle Acquisition</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="message">Your Message *</label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="How may we assist you?"
+                value={message}
+                onchange={handleInputChange}
+                required
+              >
+              </textarea>
+            </div>
+          </div>
+
+          <template lwc:if={errorMessage}>
+            <div class="error-message" role="alert">{errorMessage}</div>
+          </template>
+
+          <template lwc:if={successMessage}>
+            <div class="success-message" role="status">{successMessage}</div>
+          </template>
+
+          <button type="submit" class="submit-button" disabled={isSubmitting}>
+            {submitButtonLabel}
+          </button>
+
+          <p class="privacy-note">
+            Your information will be handled with discretion and
+            confidentiality.
+          </p>
+        </form>
+      </div>
+
+      <!-- Concierge Services -->
+      <div class="services-panel">
+        <p class="eyebrow">THE LUXURY EXPERIENCE</p>
+
+        <h2>At Your Service</h2>
+
+        <p class="section-description">
+          Every detail matters. Our concierge team is dedicated to your
+          individual needs.
+        </p>
+
+        <div class="service-item">
+          <span class="service-number">01</span>
+          <div>
+            <h3>Private Test Drives</h3>
+            <p>
+              Experience exceptional performance through a personalized test
+              drive.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <span class="service-number">02</span>
+          <div>
+            <h3>Vehicle Acquisition</h3>
+            <p>Discover the perfect automobile tailored to your preferences.</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <span class="service-number">03</span>
+          <div>
+            <h3>Appointment Assistance</h3>
+            <p>Receive dedicated assistance with your private appointments.</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <span class="service-number">04</span>
+          <div>
+            <h3>Personalized Assistance</h3>
+            <p>
+              Enjoy attentive service throughout your Luxury Motors experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Footer -->
+    <footer class="concierge-footer">
+      <div class="gold-divider"></div>
+
+      <h2>Excellence Without Compromise.</h2>
+
+      <p>EXCLUSIVITY. PERFORMANCE. CRAFTSMANSHIP.</p>
+    </footer>
+  </div>
+</template>
