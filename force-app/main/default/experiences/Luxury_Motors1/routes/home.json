@@ -5,7 +5,7 @@
   "devName" : "Home",
   "id" : "499b3091-7327-47c8-8ed9-d2f80697bbf1",
   "label" : "Home",
-  "pageAccess" : "UseParent",
+  "pageAccess" : "Public",
   "routeType" : "home",
   "type" : "route",
   "urlPrefix" : ""

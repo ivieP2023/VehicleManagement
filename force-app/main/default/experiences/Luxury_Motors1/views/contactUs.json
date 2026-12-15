@@ -5,41 +5,18 @@
   "id" : "73496265-02f0-412c-b979-1ae822cb5fac",
   "label" : "Contact Us",
   "regions" : [ {
-    "id" : "4aca0238-5120-47b3-b31a-ec27177af43c",
-    "regionName" : "header",
-    "type" : "region"
-  }, {
     "components" : [ {
-      "componentAttributes" : {
-        "allowAttachments" : true,
-        "attachmentLabel" : "Upload File",
-        "buttonAlignment" : "center",
-        "buttonBgColor" : "",
-        "buttonBgHoverColor" : "",
-        "buttonBorderColor" : "",
-        "buttonMaxWidth" : "",
-        "buttonRadius" : 0,
-        "buttonTextColor" : "",
-        "buttonTextHoverColor" : "",
-        "callToAction" : false,
-        "callToActionButtonText" : "",
-        "callToActionText" : "",
-        "callToActionUrl" : "",
-        "confirmationSubtext" : "We’ll get back to you soon.",
-        "confirmationText" : "Your case was created.",
-        "guestQuickActionName" : "Select or configure a global action",
-        "headerSubtitle" : "Tell us how we can help.",
-        "headerTitle" : "Contact Customer Support",
-        "isMicrobatch" : false,
-        "quickActionName" : "NewCommunityCase",
-        "requestSummaryText" : "Case summary"
-      },
-      "componentName" : "forceCommunity:contactSupportForm",
-      "id" : "ce561a86-86d6-440d-850e-01e2706c3525",
+      "componentAttributes" : { },
+      "componentName" : "c:luxuryConcierge",
+      "id" : "930f5400-44d4-4f29-a3b3-99936ce42545",
       "renderPriority" : "NEUTRAL",
       "renditionMap" : { },
       "type" : "component"
     } ],
+    "id" : "4aca0238-5120-47b3-b31a-ec27177af43c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
     "id" : "2b473874-e527-40cb-97ea-1b6d2ff33456",
     "regionName" : "content",
     "type" : "region"
