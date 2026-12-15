@@ -1,58 +1,254 @@
-# Salesforce DX Project
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+# Luxury Motors | Vehicle Management Platform
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+A Salesforce-based vehicle management platform that combines internal asset management, data analytics, customer engagement, and a luxury automotive digital experience.
 
-## Prerequisites
+## Live Website
 
-Before you start, make sure you have:
+[Explore Luxury Motors](https://orgfarm-4401edf0a9-dev-ed.develop.my.site.com/luxurymotors/s/)
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+## Project Overview
+
+Luxury Motors is an end-to-end Salesforce application designed to manage vehicle inventory, monitor business operations, and provide customers with a personalized automotive experience.
+
+The platform integrates Salesforce Lightning Experience, Experience Cloud, Apex, Lightning Web Components, Salesforce Flow, and automated deployment validation through GitHub Actions.
+
+## Key Features
+
+### Vehicle Management
+
+- Custom vehicle inventory management
+- Vehicle specifications and manufacturer information
+- Vehicle availability and status tracking
+- Employee and account relationships
+- Automated field validation
+- Apex triggers and trigger handlers
+- REST API integration
+
+### Vehicle Analytics Dashboard
+
+- Interactive Lightning Web Components dashboard
+- Dynamic key performance indicators
+- Vehicle inventory visualization
+- Manufacturer and availability breakdown
+- Search, filtering, and sorting
+- Chart.js integration
+
+### Luxury Motors Experience Cloud
+
+A customer-facing automotive website featuring:
+
+- Responsive luxury-themed home page
+- Dynamic vehicle collection
+- Manufacturer logos and vehicle photography
+- Advanced inventory filtering and search
+- Individual vehicle detail pages
+- Private test drive requests
+- Customer concierge services
+
+### Test Drive Management
+
+- Customer appointment request form
+- Vehicle availability validation
+- Preferred appointment date and time
+- Automated request number generation
+- Request status management
+- Customized email acknowledgment
+
+### Customer Concierge
+
+- Public customer inquiry form
+- Salesforce Case management integration
+- Inquiry categorization
+- Automated case reference numbers
+- Personalized HTML confirmation emails
+- Guest user access controls
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Salesforce Platform | Application infrastructure |
+| Experience Cloud | Customer-facing website |
+| Lightning Web Components | Front-end development |
+| Apex | Server-side business logic |
+| SOQL | Salesforce data queries |
+| Salesforce Flow | Business process automation |
+| Salesforce REST API | Data integration |
+| JavaScript | Client-side functionality |
+| HTML5 and CSS3 | User interface and responsive design |
+| Chart.js | Data visualization |
+| Salesforce CLI | Development and deployment |
+| Git and GitHub | Source control |
+| GitHub Actions | Continuous integration |
+| VS Code | Development environment |
+
+## Application Architecture
+
+Customer Experience Cloud Website
+    |
+    v
+Lightning Web Components
+    |
+    v
+Apex Controllers and Services
+    |
+    v
+Salesforce Data Model
+    |
+    v
+Salesforce Flow and Email Automation
+
+## Data Model
+
+### Custom Objects
+
+- Vehicle__c
+- Employee__c
+- Test_Drive_Request__c
+
+### Standard Objects
+
+- Account
+- Contact
+- Case
+
+## Security
+
+The application incorporates Salesforce security mechanisms:
+
+- Object-level permissions
+- Field-level security
+- Record-level sharing
+- Apex class access controls
+- User-mode database operations
+- Guest user permission management
+- Server-side input validation
+
+Public users can submit customer inquiries without requiring access to private Case records.
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+VehicleManagement/
+|
+|-- force-app/main/default/
+|   |-- classes/
+|   |-- triggers/
+|   |-- lwc/
+|   |-- objects/
+|   |-- flows/
+|   |-- staticresources/
+|   |-- experiences/
+|   |-- networks/
+|
+|-- .github/workflows/
+|-- config/
+|-- scripts/
+|-- sfdx-project.json
+|-- README.md
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Prerequisites
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+- Salesforce CLI
+- Visual Studio Code
+- Salesforce Extension Pack
+- Salesforce Developer Edition org
+- Git
+- GitHub account
+- Experience Cloud enabled
 
-## Get Started
+## Installation and Setup
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### 1. Clone the Repository
 
-## Common Salesforce CLI Commands
+```bash
+git clone https://github.com/ivieP2023/VehicleManagement.git
+cd VehicleManagement
+```
 
-Here are common CLI commands that you'll use the most:
+Repository access is required.
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+### 2. Authenticate Salesforce
 
-## Use Agentforce Vibes to Build Lightning Apps
+```bash
+sf org login web --alias VehicleDev
+```
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+### 3. Deploy Salesforce Metadata
 
-## Additional Resources
+```bash
+sf project deploy start --source-dir force-app --target-org VehicleDev --wait 30
+```
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+Additional org-specific configuration may be required for Experience Cloud, guest permissions, email verification, and sample data.
 
+### 4. Open Salesforce
+
+```bash
+sf org open --target-org VehicleDev
+```
+
+## Testing
+
+The project includes Apex unit tests for business logic, controllers, and trigger functionality.
+
+Run local Apex tests:
+
+```bash
+sf apex run test --test-level RunLocalTests --target-org VehicleDev --result-format human --code-coverage --wait 30
+```
+
+## Continuous Integration
+
+GitHub Actions supports automated Salesforce deployment validation.
+
+The development workflow includes:
+
+- Feature branch development
+- Pull requests
+- Automated deployment validation
+- Apex test execution
+- Code review and integration
+- Version-controlled metadata
+
+Validate a deployment without committing changes to Salesforce:
+
+```bash
+sf project deploy start --source-dir force-app --target-org VehicleDev --dry-run --test-level RunLocalTests --wait 30
+```
+
+## Development Practices
+
+- Source-driven development
+- Modular Apex architecture
+- Separation of presentation and business logic
+- Reusable Lightning Web Components
+- Automated business processes
+- Secure database operations
+- Version-controlled Salesforce metadata
+
+## Project Status
+
+Active development and continuous enhancement.
+
+This project is a technical demonstration of Salesforce application development, customer experience design, automation, analytics, and software engineering practices.
+
+Vehicle images and inventory information are provided for demonstration purposes.
+
+## Developer
+
+**IvieP**
+
+Software Engineering | Data Engineering | Salesforce Development
+
+[GitHub Profile](https://github.com/ivieP2023)
+
+---
+
+**Luxury Motors**
+
+Exclusivity. Performance. Craftsmanship.
+
+*Excellence Without Compromise.*
