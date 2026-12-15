@@ -1,6 +1,6 @@
 {
   "forgotPasswordRouteId" : "9ab8cc81-bb68-4661-9460-7a0218871d12",
-  "isAvailableToGuests" : false,
+  "isAvailableToGuests" : true,
   "isFilteredComponentsView" : false,
   "isProgressiveRenderingEnabled" : false,
   "loginAppPageId" : "5403c83a-f0e1-42fc-bec4-95b38481a3cc",

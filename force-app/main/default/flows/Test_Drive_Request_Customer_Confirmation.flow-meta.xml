@@ -24,7 +24,14 @@
             <name>senderType</name>
             <value>
                 <inputConfiguratorMode>Custom</inputConfiguratorMode>
-                <stringValue>CurrentUser</stringValue>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>ivie.pham@centraltechnology.co</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -44,40 +51,179 @@
             <name>emailBody</name>
             <value>
                 <inputConfiguratorMode>Custom</inputConfiguratorMode>
-                <stringValue>Dear {!$Record.First_Name__c},
+                <stringValue>&lt;div style=&quot;background-color:#eeeeee;padding:15px;font-family:Arial,sans-serif;&quot;&gt;
 
-Thank you for choosing Luxury Motors. We have received your private test drive request and look forward to providing you with an exceptional experience.
+  &lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;
+    style=&quot;max-width:650px;margin:auto;background-color:#111111;color:#ffffff;border:1px solid #c5a572;&quot;&gt;
 
-YOUR TEST DRIVE REQUEST
+    &lt;!-- Luxury Motors Logo --&gt;
+    &lt;tr&gt;
+      &lt;td align=&quot;center&quot;
+        style=&quot;padding:15px 20px;background-color:#080808;&quot;&gt;
 
-Request Number: {!$Record.Name}
-Vehicle: {!Get_Vehicle_Details.Year__c} {!Get_Vehicle_Details.Brand__c} {!Get_Vehicle_Details.Model__c}
-Preferred Date: {!$Record.Preferred_Date__c}
-Preferred Time: {!$Record.Preferred_Time__c}
-Request Status: Pending Confirmation
+        &lt;img
+          src=&quot;https://orgfarm-4401edf0a9-dev-ed.develop.my.site.com/luxurymotors/resource/1797350925000/LuxuryMotorsLogo&quot;
+          alt=&quot;Luxury Motors&quot;
+          width=&quot;260&quot;
+          style=&quot;display:block;width:260px;max-width:100%;height:auto;margin:0 auto;&quot;&gt;
 
-Our concierge team will review your request and contact you to confirm your appointment.
+        &lt;p style=&quot;color:#c5a572;font-size:10px;letter-spacing:4px;margin:8px 0 0;&quot;&gt;
+          THE PRIVATE COLLECTION
+        &lt;/p&gt;
 
-Thank you for your interest in our private collection.
+      &lt;/td&gt;
+    &lt;/tr&gt;
 
-Best regards,
+    &lt;!-- Email Title --&gt;
+    &lt;tr&gt;
+      &lt;td align=&quot;center&quot;
+        style=&quot;padding:18px 20px;border-top:1px solid #c5a572;&quot;&gt;
 
-Luxury Motors Concierge Team
+        &lt;h1 style=&quot;font-family:Georgia,serif;color:#d4af77;font-size:26px;font-weight:normal;margin:0;&quot;&gt;
+          Your Private Test Drive
+        &lt;/h1&gt;
 
-Exclusivity. Performance. Craftsmanship.</stringValue>
+        &lt;p style=&quot;color:#bbbbbb;font-size:13px;margin:8px 0 0;&quot;&gt;
+          An exceptional experience awaits.
+        &lt;/p&gt;
+
+      &lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Customer Message --&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;padding:8px 25px 20px;font-size:14px;line-height:1.5;&quot;&gt;
+
+        &lt;p style=&quot;margin:0 0 12px;&quot;&gt;
+          Dear {!$Record.First_Name__c},
+        &lt;/p&gt;
+
+        &lt;p style=&quot;margin:0 0 18px;&quot;&gt;
+          Thank you for choosing Luxury Motors.
+          We are delighted to receive your private test drive request
+          and look forward to welcoming you.
+        &lt;/p&gt;
+
+        &lt;!-- Appointment Details --&gt;
+        &lt;table width=&quot;100%&quot; cellpadding=&quot;9&quot; cellspacing=&quot;0&quot;
+          style=&quot;background-color:#1c1c1c;border:1px solid #8c734b;&quot;&gt;
+
+          &lt;tr&gt;
+            &lt;td colspan=&quot;2&quot; align=&quot;center&quot;
+              style=&quot;color:#d4af77;letter-spacing:3px;font-size:11px;border-bottom:1px solid #8c734b;&quot;&gt;
+              YOUR APPOINTMENT DETAILS
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+          &lt;tr&gt;
+            &lt;td style=&quot;color:#aaaaaa;&quot;&gt;
+              Request Number
+            &lt;/td&gt;
+            &lt;td style=&quot;color:#ffffff;&quot;&gt;
+              {!$Record.Name}
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+          &lt;tr&gt;
+            &lt;td style=&quot;color:#aaaaaa;&quot;&gt;
+              Selected Vehicle
+            &lt;/td&gt;
+            &lt;td style=&quot;color:#d4af77;font-weight:bold;&quot;&gt;
+              {!Get_Vehicle_Details.Year__c}
+              {!Get_Vehicle_Details.Brand__c}
+              {!Get_Vehicle_Details.Model__c}
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+          &lt;tr&gt;
+            &lt;td style=&quot;color:#aaaaaa;&quot;&gt;
+              Preferred Date
+            &lt;/td&gt;
+            &lt;td style=&quot;color:#ffffff;&quot;&gt;
+              {!$Record.Preferred_Date__c}
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+          &lt;tr&gt;
+            &lt;td style=&quot;color:#aaaaaa;&quot;&gt;
+              Preferred Time
+            &lt;/td&gt;
+            &lt;td style=&quot;color:#ffffff;&quot;&gt;
+              {!FormattedPreferredTime}
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+          &lt;tr&gt;
+            &lt;td style=&quot;color:#aaaaaa;&quot;&gt;
+              Request Status
+            &lt;/td&gt;
+            &lt;td&gt;
+              &lt;span style=&quot;display:inline-block;background-color:#392e1c;color:#e5c58b;padding:5px 8px;font-size:10px;&quot;&gt;
+                PENDING CONFIRMATION
+              &lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+
+        &lt;/table&gt;
+
+        &lt;!-- Concierge Message --&gt;
+        &lt;p style=&quot;margin:18px 0 12px;&quot;&gt;
+          Your dedicated concierge team will review your request
+          and contact you personally to confirm your appointment.
+        &lt;/p&gt;
+
+        &lt;p style=&quot;margin:0 0 15px;&quot;&gt;
+          We look forward to delivering an experience defined by
+          sophistication, performance, and distinction.
+        &lt;/p&gt;
+
+        &lt;p style=&quot;margin:0;&quot;&gt;
+          Warm regards,&lt;br&gt;
+          &lt;strong style=&quot;color:#d4af77;&quot;&gt;
+            Luxury Motors Concierge Team
+          &lt;/strong&gt;
+        &lt;/p&gt;
+
+      &lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Luxury Motors Footer --&gt;
+    &lt;tr&gt;
+      &lt;td align=&quot;center&quot;
+        style=&quot;background-color:#080808;padding:16px 15px;border-top:1px solid #c5a572;&quot;&gt;
+
+        &lt;p style=&quot;font-family:Georgia,serif;font-size:18px;color:#d4af77;margin:0 0 8px;&quot;&gt;
+          Excellence Without Compromise.
+        &lt;/p&gt;
+
+        &lt;p style=&quot;font-size:10px;color:#aaaaaa;letter-spacing:2px;margin:0 0 10px;&quot;&gt;
+          EXCLUSIVITY. PERFORMANCE. CRAFTSMANSHIP.
+        &lt;/p&gt;
+
+        &lt;p style=&quot;font-size:10px;color:#777777;margin:0;&quot;&gt;
+          &amp;copy; 2026 Luxury Motors. All rights reserved.
+        &lt;/p&gt;
+
+      &lt;/td&gt;
+    &lt;/tr&gt;
+
+  &lt;/table&gt;
+
+&lt;/div&gt;
+</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>sendRichBody</name>
             <value>
-                <booleanValue>false</booleanValue>
+                <booleanValue>true</booleanValue>
                 <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
             <name>useLineBreaks</name>
             <value>
-                <booleanValue>true</booleanValue>
+                <booleanValue>false</booleanValue>
                 <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
@@ -94,6 +240,26 @@ Exclusivity. Performance. Craftsmanship.</stringValue>
         <locationY>0</locationY>
     </ends>
     <environments>Default</environments>
+    <formulas>
+        <description>Format preferred test drive time in 12-hour AM/PM format.</description>
+        <name>FormattedPreferredTime</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    MOD(HOUR({!$Record.Preferred_Time__c}), 12) = 0,
+    &quot;12&quot;,
+    TEXT(MOD(HOUR({!$Record.Preferred_Time__c}), 12))
+)
+&amp; &quot;:&quot; &amp;
+RIGHT(
+    &quot;0&quot; &amp; TEXT(MINUTE({!$Record.Preferred_Time__c})),
+    2
+)
+&amp; IF(
+    HOUR({!$Record.Preferred_Time__c}) &lt; 12,
+    &quot; AM&quot;,
+    &quot; PM&quot;
+)</expression>
+    </formulas>
     <interviewLabel>Test Drive Request - Customer Confirmation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Test Drive Request - Customer Confirmation</label>
     <processMetadataValues>

@@ -5,7 +5,7 @@
   "devName" : "Collection__c",
   "id" : "d8238e71-04c6-4b4e-9dff-e28fa446874b",
   "label" : "The Collection",
-  "pageAccess" : "UseParent",
+  "pageAccess" : "Public",
   "routeType" : "custom-the-collection",
   "type" : "route",
   "urlPrefix" : "the-collection"
