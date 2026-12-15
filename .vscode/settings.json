@@ -1,8 +1,17 @@
+
 {
-  "search.exclude": {
-    "**/node_modules": true,
-    "**/bower_components": true,
-    "**/.sf": true,
-    "**/.sfdx": true
-  }
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/bower_components": true,
+        "**/.sf": true,
+        "**/.sfdx": true
+    },
+    "prettier.documentSelectors": [
+        "**/*.cls",
+        "**/*.trigger"
+    ],
+    "[apex]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    }
 }
