@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "ddc8b8f1-862b-4803-b00c-705a2291a550",
+  "appPageId" : "29fc6237-4e28-45d8-8003-7826b129ec5a",
+  "configurationTags" : [ ],
+  "devName" : "Collection__c",
+  "id" : "d8238e71-04c6-4b4e-9dff-e28fa446874b",
+  "label" : "The Collection",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-the-collection",
+  "type" : "route",
+  "urlPrefix" : "the-collection"
+}

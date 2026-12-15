@@ -1,0 +1,13 @@
+<section class="analytics-section">
+  <h2 class="analytics-title">Fleet Performance Analytics</h2>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Vehicle Status Distribution</h3>
+
+      <div class="chart-container">
+        <canvas class="status-chart" lwc:dom="manual"> </canvas>
+      </div>
+    </div>
+  </div>
+</section>

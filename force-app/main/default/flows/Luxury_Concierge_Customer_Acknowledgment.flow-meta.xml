@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Send an acknowledgment email to the customer after a Concierge inquiry is received.</description>
+        <name>Send_Concierge_Acknowledgment_Email</name>
+        <label>Send Concierge Acknowledgment Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>END_ELEMENT_3</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value>
+                <collectionElements>
+                    <elementReference>CustomerEmail</elementReference>
+                </collectionElements>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>ivie.pham@centraltechnology.co</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+                <stringValue>Luxury Motors | Your Private Inquiry Has Been Received</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>
+&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#0b0b0b;font-family:Arial,sans-serif;&quot;&gt;
+    &lt;tr&gt;
+        &lt;td align=&quot;center&quot; style=&quot;padding:25px 15px;&quot;&gt;
+            &lt;table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;max-width:600px;background:#141414;border:1px solid #393025;&quot;&gt;
+
+                &lt;!-- Logo --&gt;
+                &lt;tr&gt;
+                    &lt;td align=&quot;center&quot; style=&quot;padding:25px 20px 10px;&quot;&gt;
+                        &lt;img src=&quot;https://orgfarm-4401edf0a9-dev-ed.develop.my.site.com/luxurymotors/resource/1797350925000/LuxuryMotorsLogo&quot;
+                             alt=&quot;Luxury Motors&quot;
+                             width=&quot;280&quot;
+                             style=&quot;display:block;max-width:100%;height:auto;&quot;&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;!-- Header --&gt;
+                &lt;tr&gt;
+                    &lt;td align=&quot;center&quot; style=&quot;padding:15px 25px 25px;border-bottom:1px solid #393025;&quot;&gt;
+                        &lt;p style=&quot;color:#c5a572;font-size:11px;letter-spacing:4px;&quot;&gt;
+                            YOUR PRIVATE CONCIERGE
+                        &lt;/p&gt;
+
+                        &lt;h1 style=&quot;font-family:Georgia,serif;font-size:32px;font-weight:normal;font-style:italic;color:#d4af77;margin:15px 0;&quot;&gt;
+                            Thank You for Connecting
+                        &lt;/h1&gt;
+
+                        &lt;p style=&quot;color:#aaaaaa;font-size:14px;&quot;&gt;
+                            Exceptional service. Personalized attention.
+                        &lt;/p&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;!-- Customer Message --&gt;
+                &lt;tr&gt;
+                    &lt;td style=&quot;padding:30px;color:#f5f1e8;font-size:15px;line-height:1.8;&quot;&gt;
+
+                        &lt;p&gt;Dear {!$Record.SuppliedName},&lt;/p&gt;
+
+                        &lt;p&gt;
+                            Thank you for contacting Luxury Motors.
+                            We have successfully received your private inquiry.
+                        &lt;/p&gt;
+
+                        &lt;!-- Inquiry Details --&gt;
+                        &lt;table width=&quot;100%&quot; cellpadding=&quot;12&quot; cellspacing=&quot;0&quot; style=&quot;background:#202020;border:1px solid #51412d;margin:25px 0;&quot;&gt;
+
+                            &lt;tr&gt;
+                                &lt;td style=&quot;color:#c5a572;border-bottom:1px solid #393025;&quot;&gt;
+                                    Reference Number
+                                &lt;/td&gt;
+                                &lt;td align=&quot;right&quot; style=&quot;color:#ffffff;border-bottom:1px solid #393025;&quot;&gt;
+                                    {!$Record.CaseNumber}
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+
+                            &lt;tr&gt;
+                                &lt;td style=&quot;color:#c5a572;border-bottom:1px solid #393025;&quot;&gt;
+                                    Inquiry
+                                &lt;/td&gt;
+                                &lt;td align=&quot;right&quot; style=&quot;color:#ffffff;border-bottom:1px solid #393025;&quot;&gt;
+                                    {!$Record.Subject}
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+
+                            &lt;tr&gt;
+                                &lt;td style=&quot;color:#c5a572;&quot;&gt;
+                                    Status
+                                &lt;/td&gt;
+                                &lt;td align=&quot;right&quot; style=&quot;color:#d4af77;font-weight:bold;&quot;&gt;
+                                    RECEIVED
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+
+                        &lt;/table&gt;
+
+                        &lt;p&gt;
+                            Our dedicated concierge team will review your inquiry
+                            and reach out to you shortly to provide personalized assistance.
+                        &lt;/p&gt;
+
+                        &lt;p&gt;We look forward to assisting you.&lt;/p&gt;
+
+                        &lt;p style=&quot;color:#c5a572;&quot;&gt;
+                            Warm regards,&lt;br&gt;
+                            &lt;strong&gt;Luxury Motors Concierge Team&lt;/strong&gt;
+                        &lt;/p&gt;
+
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;!-- Website Button --&gt;
+                &lt;tr&gt;
+                    &lt;td align=&quot;center&quot; style=&quot;padding:0 25px 35px;&quot;&gt;
+                        &lt;a href=&quot;https://orgfarm-4401edf0a9-dev-ed.develop.my.site.com/luxurymotors/s/&quot;
+                           style=&quot;display:inline-block;background:#c5a572;color:#111111;padding:15px 30px;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:2px;&quot;&gt;
+                            EXPLORE OUR COLLECTION
+                        &lt;/a&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+                &lt;!-- Footer --&gt;
+                &lt;tr&gt;
+                    &lt;td align=&quot;center&quot; style=&quot;padding:25px;background:#0b0b0b;border-top:1px solid #393025;&quot;&gt;
+
+                        &lt;p style=&quot;font-family:Georgia,serif;font-style:italic;font-size:22px;color:#c5a572;&quot;&gt;
+                            Excellence Without Compromise.
+                        &lt;/p&gt;
+
+                        &lt;p style=&quot;font-size:10px;letter-spacing:2px;color:#aaaaaa;&quot;&gt;
+                            EXCLUSIVITY. PERFORMANCE. CRAFTSMANSHIP.
+                        &lt;/p&gt;
+
+                        &lt;p style=&quot;font-size:11px;color:#888888;&quot;&gt;
+                            &amp;copy; 2026 Luxury Motors
+                        &lt;/p&gt;
+
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+
+            &lt;/table&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>useLineBreaks</name>
+            <value>
+                <booleanValue>false</booleanValue>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>3.0.1</versionString>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Automatically sends a personalized luxury acknowledgment email to customers after a Concierge inquiry is submitted. The email includes the customer name, Case reference number, inquiry details, and confirmation that the Concierge team will reach out shortly.</description>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_3</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <formulas>
+        <description>Customer email from the Concierge inquiry</description>
+        <name>CustomerEmail</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.SuppliedEmail}</expression>
+    </formulas>
+    <interviewLabel>Luxury Concierge - Customer Acknowledgment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Luxury Concierge - Customer Acknowledgment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <filterFormula>AND(
+    BEGINS({!$Record.Subject}, &quot;Luxury Motors - &quot;),
+    NOT(ISBLANK({!$Record.SuppliedEmail}))
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Send_Concierge_Acknowledgment_Email</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

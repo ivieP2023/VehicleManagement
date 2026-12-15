@@ -1,0 +1,191 @@
+<template>
+  <div class="vehicle-detail-page">
+    <!-- Back to Collection -->
+    <div class="detail-navigation">
+      <button
+        type="button"
+        class="back-button"
+        onclick={handleBackToCollection}
+      >
+        ← Back to Collection
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <template lwc:if={isLoading}>
+      <div class="loading-container">
+        <lightning-spinner
+          alternative-text="Loading vehicle details"
+          size="medium"
+        >
+        </lightning-spinner>
+      </div>
+    </template>
+
+    <!-- Error Message -->
+    <template lwc:elseif={error}>
+      <div class="error-message" role="alert">
+        Unable to load vehicle details. Please return to the collection.
+      </div>
+    </template>
+
+    <!-- Vehicle Details -->
+    <template lwc:elseif={hasVehicle}>
+      <section class="detail-container">
+        <!-- Vehicle Photograph -->
+        <div class="detail-image-container">
+          <template lwc:if={vehicle.vehicleImage}>
+            <img
+              src={vehicle.vehicleImage}
+              alt={vehicleTitle}
+              class="detail-image"
+            />
+          </template>
+
+          <template lwc:else>
+            <div class="image-placeholder">
+              <template lwc:if={vehicle.brandLogo}>
+                <img
+                  src={vehicle.brandLogo}
+                  alt={vehicle.Brand__c}
+                  class="placeholder-logo"
+                />
+              </template>
+            </div>
+          </template>
+
+          <span class={vehicle.statusClass}> {vehicle.Status__c} </span>
+        </div>
+
+        <!-- Vehicle Information -->
+        <div class="detail-information">
+          <!-- Manufacturer -->
+          <div class="brand-header">
+            <template lwc:if={vehicle.brandLogo}>
+              <img
+                src={vehicle.brandLogo}
+                alt={vehicle.Brand__c}
+                class="manufacturer-logo"
+              />
+            </template>
+
+            <span class="brand-name"> {vehicle.Brand__c} </span>
+          </div>
+
+          <!-- Vehicle Title -->
+          <p class="eyebrow">THE PRIVATE COLLECTION</p>
+
+          <h1 class="vehicle-title">{vehicleTitle}</h1>
+
+          <p class="vehicle-description">
+            Experience exceptional craftsmanship, refined performance, and
+            timeless elegance.
+          </p>
+
+          <div class="gold-divider"></div>
+
+          <!-- Vehicle Specifications -->
+          <h2 class="section-title">Vehicle Specifications</h2>
+
+          <div class="specification-grid">
+            <div class="specification">
+              <span class="spec-label">MANUFACTURER</span>
+              <span class="spec-value">{vehicle.Brand__c}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">MODEL</span>
+              <span class="spec-value">{vehicle.Model__c}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">MODEL YEAR</span>
+              <span class="spec-value">{vehicle.Year__c}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">VEHICLE TYPE</span>
+              <span class="spec-value">{vehicle.Vehicle_Type__c}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">EXTERIOR COLOR</span>
+              <span class="spec-value">{vehicle.Color__c}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">MILEAGE</span>
+              <span class="spec-value">
+                <lightning-formatted-number value={vehicle.Mileage__c}>
+                </lightning-formatted-number>
+                mi
+              </span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">VEHICLE NUMBER</span>
+              <span class="spec-value">{vehicle.Name}</span>
+            </div>
+
+            <div class="specification">
+              <span class="spec-label">AVAILABILITY</span>
+              <span class="spec-value">{vehicle.Status__c}</span>
+            </div>
+          </div>
+
+          <!-- Available Vehicle -->
+          <template lwc:if={isAvailable}>
+            <div class="availability-message">
+              This exceptional vehicle is currently available in our private
+              collection.
+            </div>
+
+            <!-- Schedule a Test Drive -->
+            <div class="vehicle-actions">
+              <button
+                type="button"
+                class="test-drive-button"
+                onclick={handleOpenTestDrive}
+              >
+                Schedule a Test Drive
+                <span class="button-arrow">→</span>
+              </button>
+
+              <p class="test-drive-note">
+                Discover the experience behind the wheel. Request your private
+                test drive today.
+              </p>
+            </div>
+          </template>
+
+          <!-- Reserved Vehicle -->
+          <template lwc:else>
+            <div class="reservation-message">
+              This vehicle is currently reserved.
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- Test Drive Modal: Child Component -->
+      <template lwc:if={showTestDriveForm}>
+        <c-luxury-test-drive-form
+          record-id={vehicle.Id}
+          vehicle-name={vehicleTitle}
+          vehicle-image={vehicle.vehicleImage}
+          onclose={handleCloseTestDrive}
+        >
+        </c-luxury-test-drive-form>
+      </template>
+    </template>
+
+    <!-- Luxury Footer -->
+    <section class="detail-footer">
+      <p class="eyebrow">THE LUXURY MOTORS EXPERIENCE</p>
+
+      <h2>Excellence Without Compromise.</h2>
+
+      <p>Exclusivity. Performance. Craftsmanship.</p>
+    </section>
+  </div>
+</template>

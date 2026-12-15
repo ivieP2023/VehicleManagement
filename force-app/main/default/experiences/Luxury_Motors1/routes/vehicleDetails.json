@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "9a5d91ec-5cf7-4beb-80b8-76a5c5818d8a",
+  "appPageId" : "29fc6237-4e28-45d8-8003-7826b129ec5a",
+  "configurationTags" : [ ],
+  "devName" : "Vehicle_Details__c",
+  "id" : "6571e500-fe58-4155-8be8-6eafd7d2c817",
+  "label" : "Vehicle Details",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-vehicle-details",
+  "type" : "route",
+  "urlPrefix" : "vehicle-details"
+}

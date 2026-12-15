@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Past_Test_Drive_Date</fullName>
+    <active>true</active>
+    <description>Prevents customers from selecting a test drive date in the past when creating or rescheduling a request.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISNEW(),
+        ISCHANGED(Preferred_Date__c)
+    ),
+    Preferred_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Preferred_Date__c</errorDisplayField>
+    <errorMessage>Preferred test drive date cannot be in the past. Please select today or a future date.</errorMessage>
+</ValidationRule>

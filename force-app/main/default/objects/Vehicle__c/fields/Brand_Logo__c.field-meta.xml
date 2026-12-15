@@ -7,22 +7,37 @@
     TEXT(Brand__c),
 
     &quot;Mercedes-Benz&quot;,
-    IMAGE(&quot;/resource/Mercedes_Benz&quot;, &quot;Mercedes-Benz&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/Mercedes_Benz&quot;, &quot;Mercedes-Benz&quot;, 40, 40),
 
     &quot;BMW&quot;,
-    IMAGE(&quot;/resource/BMW&quot;, &quot;BMW&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/BMW&quot;, &quot;BMW&quot;, 40, 40),
 
     &quot;Lexus&quot;,
-    IMAGE(&quot;/resource/Lexus&quot;, &quot;Lexus&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/Lexus&quot;, &quot;Lexus&quot;, 40, 40),
 
     &quot;Toyota&quot;,
-    IMAGE(&quot;/resource/Toyota&quot;, &quot;Toyota&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/Toyota&quot;, &quot;Toyota&quot;, 40, 40),
 
     &quot;Honda&quot;,
-    IMAGE(&quot;/resource/Honda&quot;, &quot;Honda&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/Honda&quot;, &quot;Honda&quot;, 40, 40),
 
     &quot;Porsche&quot;,
-    IMAGE(&quot;/resource/Porsche&quot;, &quot;Porsche&quot;, 40, 40),
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/Porsche&quot;, &quot;Porsche&quot;, 40, 40),
+
+    &quot;Audi&quot;,
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/VehicleBrandLogos/Logos/Audi.png&quot;, &quot;Audi&quot;, 40, 40),
+
+    &quot;Ford&quot;,
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/VehicleBrandLogos/Logos/Ford.png&quot;, &quot;Ford&quot;, 40, 40),
+
+    &quot;Tesla&quot;,
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/VehicleBrandLogos/Logos/Tesla.png&quot;, &quot;Tesla&quot;, 40, 40),
+
+    &quot;Hyundai&quot;,
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/VehicleBrandLogos/Logos/Hyundai.png&quot;, &quot;Hyundai&quot;, 40, 40),
+
+    &quot;Kia&quot;,
+    IMAGE(&quot;https://orgfarm-4401edf0a9-dev-ed--c.develop.vf.force.com/resource/VehicleBrandLogos/Logos/Kia.png&quot;, &quot;Kia&quot;, 40, 40),
 
     &quot;&quot;
 )</formula>

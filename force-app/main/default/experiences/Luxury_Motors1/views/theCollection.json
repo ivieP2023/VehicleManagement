@@ -1,0 +1,46 @@
+{
+  "appPageId" : "29fc6237-4e28-45d8-8003-7826b129ec5a",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "ddc8b8f1-862b-4803-b00c-705a2291a550",
+  "label" : "The Collection",
+  "regions" : [ {
+    "id" : "1a0e85ad-0e03-4de4-b5b5-5eda3915a77a",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:luxuryCollection",
+      "id" : "704ba9de-c465-4b39-a44d-913814609492",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a516dd41-44c2-4b5e-bfe0-bf112feaa14c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "95aeddcb-1fb3-454d-b8fb-76bb2adbda52",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "The Collection"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "da8715da-3e25-49b3-b305-b88d7c85722b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "30f0d8ee-f906-47cd-942e-74ed3969f378",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-the-collection"
+}

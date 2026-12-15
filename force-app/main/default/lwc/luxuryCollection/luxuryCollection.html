@@ -1,0 +1,278 @@
+<template>
+  <div class="luxury-collection">
+    <!-- Collection Header -->
+    <section class="collection-hero" style={heroStyle}>
+      <div class="hero-content">
+        <div class="hero-eyebrow">LUXURY MOTORS</div>
+
+        <h1 class="hero-title">The Private Collection</h1>
+
+        <p class="hero-subtitle">
+          Discover a curated selection of exceptional automobiles.
+        </p>
+
+        <div class="hero-divider"></div>
+      </div>
+    </section>
+
+    <!-- Loading -->
+
+    <!-- Loading -->
+    <template lwc:if={isLoading}>
+      <div class="loading-container">
+        <lightning-spinner alternative-text="Loading collection" size="medium">
+        </lightning-spinner>
+      </div>
+    </template>
+
+    <!-- Error Message -->
+    <template lwc:elseif={error}>
+      <div class="error-message" role="alert">
+        Unable to load the vehicle collection. Please try again later.
+      </div>
+    </template>
+
+    <!-- Vehicle Collection -->
+    <template lwc:elseif={hasVehicles}>
+      <section class="collection-content">
+        <!-- Collection Toolbar -->
+        <div class="collection-toolbar">
+          <h2>Explore Our Collection</h2>
+
+          <span class="vehicle-count">
+            {totalVehicles} Exceptional Vehicles
+          </span>
+        </div>
+
+        <!-- Collection Filters -->
+        <div class="collection-filters">
+          <!-- Manufacturer -->
+          <div class="filter-field">
+            <span class="filter-label">MANUFACTURER</span>
+
+            <select
+              class="luxury-select"
+              aria-label="Manufacturer"
+              onchange={handleBrandChange}
+            >
+              <template for:each={brandOptions} for:item="brand">
+                <option
+                  key={brand.value}
+                  value={brand.value}
+                  selected={brand.selected}
+                >
+                  {brand.label}
+                </option>
+              </template>
+            </select>
+          </div>
+
+          <!-- Availability -->
+          <div class="filter-field">
+            <span class="filter-label">AVAILABILITY</span>
+
+            <select
+              class="luxury-select"
+              aria-label="Availability"
+              onchange={handleStatusChange}
+            >
+              <template for:each={statusOptions} for:item="status">
+                <option
+                  key={status.value}
+                  value={status.value}
+                  selected={status.selected}
+                >
+                  {status.label}
+                </option>
+              </template>
+            </select>
+          </div>
+
+          <!-- Model Year -->
+          <div class="filter-field">
+            <span class="filter-label">MODEL YEAR</span>
+
+            <select
+              class="luxury-select"
+              aria-label="Model Year"
+              onchange={handleYearChange}
+            >
+              <template for:each={yearOptions} for:item="year">
+                <option
+                  key={year.value}
+                  value={year.value}
+                  selected={year.selected}
+                >
+                  {year.label}
+                </option>
+              </template>
+            </select>
+          </div>
+
+          <!-- Sort By -->
+          <div class="filter-field">
+            <span class="filter-label">SORT BY</span>
+
+            <select
+              class="luxury-select"
+              aria-label="Sort By"
+              onchange={handleSortChange}
+            >
+              <template for:each={sortOptions} for:item="sort">
+                <option
+                  key={sort.value}
+                  value={sort.value}
+                  selected={sort.selected}
+                >
+                  {sort.label}
+                </option>
+              </template>
+            </select>
+          </div>
+
+          <!-- Search Vehicles -->
+          <div class="filter-field">
+            <span class="filter-label">SEARCH VEHICLES</span>
+
+            <input
+              type="search"
+              class="luxury-search"
+              aria-label="Search Vehicles"
+              placeholder="Search by brand or model..."
+              value={searchTerm}
+              oninput={handleSearchChange}
+            />
+          </div>
+
+          <!-- Reset Filters -->
+          <button
+            type="button"
+            class="reset-button"
+            onclick={handleResetFilters}
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Filtered Vehicle Collection -->
+        <template lwc:if={hasFilteredVehicles}>
+          <div class="vehicle-grid">
+            <template for:each={filteredVehicles} for:item="vehicle">
+              <article
+                class="vehicle-card"
+                key={vehicle.Id}
+                data-id={vehicle.Id}
+                onclick={handleVehicleClick}
+              >
+                <!-- Vehicle Photograph -->
+                <div class="vehicle-image">
+                  <template lwc:if={vehicle.vehicleImage}>
+                    <img
+                      src={vehicle.vehicleImage}
+                      alt={vehicle.Vehicle_Name__c}
+                      class={vehicle.imageClass}
+                    />
+                  </template>
+
+                  <!-- Vehicle Availability -->
+                  <span class={vehicle.statusClass}> {vehicle.Status__c} </span>
+                </div>
+
+                <!-- Vehicle Information -->
+                <div class="vehicle-information">
+                  <!-- Manufacturer Logo and Brand -->
+                  <div class="brand-header">
+                    <template lwc:if={vehicle.brandLogo}>
+                      <img
+                        src={vehicle.brandLogo}
+                        alt={vehicle.Brand__c}
+                        class="manufacturer-logo"
+                      />
+                    </template>
+
+                    <p class="brand-name">{vehicle.Brand__c}</p>
+                  </div>
+
+                  <!-- Vehicle Model -->
+                  <h2 class="vehicle-model">{vehicle.Model__c}</h2>
+
+                  <!-- Vehicle Name -->
+                  <p class="vehicle-name">{vehicle.Vehicle_Name__c}</p>
+
+                  <div class="vehicle-divider"></div>
+
+                  <!-- Vehicle Specifications -->
+                  <div class="vehicle-specifications">
+                    <!-- Year -->
+                    <div class="specification">
+                      <span class="spec-label">YEAR</span>
+
+                      <span class="spec-value"> {vehicle.Year__c} </span>
+                    </div>
+
+                    <!-- Type -->
+                    <div class="specification">
+                      <span class="spec-label">TYPE</span>
+
+                      <span class="spec-value">
+                        {vehicle.Vehicle_Type__c}
+                      </span>
+                    </div>
+
+                    <!-- Color -->
+                    <div class="specification">
+                      <span class="spec-label">COLOR</span>
+
+                      <span class="spec-value"> {vehicle.Color__c} </span>
+                    </div>
+
+                    <!-- Mileage -->
+                    <div class="specification">
+                      <span class="spec-label">MILEAGE</span>
+
+                      <span class="spec-value">
+                        <lightning-formatted-number value={vehicle.Mileage__c}>
+                        </lightning-formatted-number>
+                        mi
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="view-details-button"
+                  aria-label={vehicle.Vehicle_Name__c}
+                >
+                  View Details →
+                </button>
+              </article>
+            </template>
+          </div>
+        </template>
+
+        <!-- No Matching Vehicles -->
+        <template lwc:else>
+          <div class="empty-message" role="status">
+            No vehicles match your search criteria. Please adjust your filters.
+          </div>
+        </template>
+      </section>
+    </template>
+
+    <!-- Empty Collection -->
+    <template lwc:else>
+      <div class="empty-message">
+        No vehicles are currently available in our private collection.
+      </div>
+    </template>
+
+    <!-- Collection Footer -->
+    <section class="collection-footer">
+      <p class="eyebrow">THE LUXURY MOTORS EXPERIENCE</p>
+
+      <h2>Excellence Without Compromise.</h2>
+
+      <p>Exclusivity. Performance. Craftsmanship.</p>
+    </section>
+  </div>
+</template>
